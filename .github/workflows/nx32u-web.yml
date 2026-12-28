@@ -1,0 +1,28 @@
+name: NX32U experimental web recovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout this build package
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu build-essential flex bison libssl-dev device-tree-compiler python3 python3-dev python3-setuptools python3-pyelftools swig libgnutls28-dev uuid-dev nodejs npm curl git bc
+      - name: Build restricted NX32U profile
+        run: bash scripts/build.sh
+      - name: Upload build results and logs (including failed builds)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: NX32U-web-experimental-${{ github.run_number }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
