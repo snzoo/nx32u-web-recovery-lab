@@ -23,8 +23,8 @@ export ARCH=arm CROSS_COMPILE=aarch64-linux-gnu-
 python3 "$PACKAGE/scripts/prepare.py" "$SRC"
 U="$SRC/uboot-mtk-20250711"
 make -C "$U" olddefconfig
-python3 "$PACKAGE/scripts/check_config.py" "$U"
 cp "$U/.config" "$OUT/uboot.config"
+python3 "$PACKAGE/scripts/check_config.py" "$U"
 git -C "$SRC" diff --binary > "$OUT/nx32u-source.patch"
 # Preserve new custom environment as a separate artifact (git diff omits untracked files).
 cp "$U/defenvs/nx32u_web_recovery_env" "$OUT/recovery.env"

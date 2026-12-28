@@ -65,7 +65,7 @@ def prepare(repo):
                "MTK_WEB_FAILSAFE", "WEBUI_FAILSAFE", "WEBUI_FAILSAFE_UI_BOOTSTRAP",
                "WEBUI_FAILSAFE_ADVANCED", "WEBUI_FAILSAFE_BACKUP", "WEBUI_FAILSAFE_LOG",
                "WEBUI_FAILSAFE_I18N", "ENV_IS_NOWHERE", "SHA256", "SHA256_SOFTWARE",
-               "USE_BOOTCOMMAND", "USE_NETMASK"]
+               "AUTOBOOT", "USE_NETMASK"]
     disabled = ["ENV_IS_IN_UBI", "ENV_REDUNDANT", "ENV_RELOC_GD_ENV_ADDR",
                 "USE_PREBOOT", "AUTOBOOT_MENU_SHOW", "AUTOBOOT_MENU_MTK_SHOW",
                 "ENABLE_NAND_NMBM", "MEDIATEK_MULTI_MTD_LAYOUT", "MTD_UBI_FASTMAP",
@@ -74,7 +74,9 @@ def prepare(repo):
                 "WEBUI_FAILSAFE_UBI", "MTK_TELNETD", "NETCONSOLE"]
     values = {k: "y" for k in enabled}
     values.update({k: None for k in disabled})
-    values.update({"BOOTCOMMAND": '"httpd"', "BOOTDELAY": "0",
+    # BOOTCOMMAND is unavailable with ENV_USE_DEFAULT_ENV_TEXT_FILE in Kconfig.
+    # bootcmd is provided by the checked text environment, not by that symbol.
+    values.update({"BOOTDELAY": "0",
                    "NETMASK": '"255.255.255.0"',
                    "ENV_DEFAULT_ENV_TEXT_FILE": '"defenvs/nx32u_web_recovery_env"'})
     lines = [line for line in base.splitlines()
