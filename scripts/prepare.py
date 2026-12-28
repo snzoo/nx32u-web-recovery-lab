@@ -18,6 +18,10 @@ def replace_once(path, old, new):
 def prepare(repo):
     u = repo / "uboot-mtk-20250711"
     common = u / "board/mediatek/common"
+    # This fork appends machine-y on repeated ARM Makefile inclusion. Appending
+    # /config.mk to the whole list makes GNU make include a directory as a file.
+    replace_once(u / "arch/arm/Makefile", "-include $(machdirs)/config.mk",
+                 "-include $(addsuffix config.mk,$(sort $(machdirs)))")
     # Strong web hooks: reject writes even when somebody submits HTTP by hand.
     (common / "failsafe.c").write_bytes((ROOT / "profile/web_guard.c").read_bytes())
     replace_once(u / "net/mtk_httpd.c",
